@@ -8,7 +8,7 @@ const field =
   "mt-2 w-full rounded-xl border bg-bg px-4 py-3 outline-none focus:border-primary-light focus:ring-2 focus:ring-primary/40";
 
 export function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", message: "", company: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Partial<Record<"name" | "email" | "message", string>>>({});
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -64,19 +64,6 @@ export function ContactForm() {
           {errors[k] && <p className="mt-1.5 text-sm text-bad">{errors[k]}</p>}
         </div>
       ))}
-      {/* Honeypot: off-screen and skipped by keyboard/screen readers; only bots fill it. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="company">Company</label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={form.company}
-          onChange={(e) => setForm({ ...form, company: e.target.value })}
-        />
-      </div>
       <div>
         <label htmlFor="message" className="text-sm font-medium text-ink-2">Message</label>
         <textarea

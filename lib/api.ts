@@ -127,7 +127,7 @@ export async function deleteAccount(token: string): Promise<void> {
   throwFor(status, data.error);
 }
 
-export async function submitContact(form: { name: string; email: string; message: string; company?: string }): Promise<void> {
+export async function submitContact(form: { name: string; email: string; message: string }): Promise<void> {
   if (USING_MOCK_API) {
     await wait(800);
     return;
@@ -136,7 +136,6 @@ export async function submitContact(form: { name: string; email: string; message
     name: form.name.trim(),
     email: form.email.trim(),
     message: form.message.trim(),
-    company: form.company ?? "",
   });
   if (status === 201) return;
   if (status === 429) throw new ApiError("RATE_LIMITED", "You've sent a few messages already. Please try again in a while.");
